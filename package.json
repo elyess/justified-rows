@@ -1,6 +1,6 @@
 {
   "name": "justified-rows",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rows of items that keep their own shape and fill the width, like Google Photos. Pure TypeScript, no dependencies; any renderer draws the result.",
   "license": "MIT",
   "author": "Elyess Zouaghi",

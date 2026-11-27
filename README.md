@@ -8,7 +8,7 @@ As a git dependency, pinned to a tag:
 
 ```json
 "dependencies": {
-  "justified-rows": "github:elyess/justified-rows#v0.1.0"
+  "justified-rows": "github:elyess/justified-rows#v0.1.1"
 }
 ```
 
@@ -26,7 +26,7 @@ const rows = justifiedRows(
 // rows: [[{ index: 0, width: 150, height: 200 }, { index: 1, width: 248, height: 200 }], ...]
 ```
 
-Each box has the item's `index` in the input, and a whole-number `width` and `height`. In a full row, the widths plus the spacing add up to exactly `containerWidth`, so no row shows a seam.
+Each box has the item's `index` in the input, and a whole-number `width` and `height`. In a full row, the widths plus the spacing add up to `containerWidth` (rounded down when it is fractional), so no row shows a seam or runs past the edge.
 
 ## Options
 

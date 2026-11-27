@@ -63,12 +63,20 @@ test('maxPerRow is respected', () => {
 });
 
 test('a short last row keeps the target height and does not fill the width', () => {
-    const rows = justifiedRows(items(1.33, 1.33, 1.33, 0.75), base);
-    const last = rows[rows.length - 1];
-    if (rowWidth(last) < W) assert.equal(last[0].height, 200);
+    // 5 portraits: a full row of 3, then 2 that stay at the target height (not stretched to 199 x 265).
+    const rows = justifiedRows(items(0.75, 0.75, 0.75, 0.75, 0.75), base);
+    assert.equal(rows.length, 2);
+    assert.equal(rowWidth(rows[0]), W);
+    assert.deepEqual(rows[1], [{ index: 3, width: 150, height: 200 }, { index: 4, width: 150, height: 200 }]);
     // a single portrait item alone: 150 x 200, not stretched to 400 wide
-    const single = justifiedRows(items(0.75), base);
-    assert.deepEqual(single, [[{ index: 0, width: 150, height: 200 }]]);
+    assert.deepEqual(justifiedRows(items(0.75), base), [[{ index: 0, width: 150, height: 200 }]]);
+});
+
+test('on a fractional width, full rows fill the whole points and never run past the edge', () => {
+    const width = 388.73; // a 392.73 dp Android screen minus the grid padding
+    const rows = justifiedRows(items(1.33, 0.75, 1, 1.78, 0.56, 1.5), { containerWidth: width, spacing: GAP, targetRowHeight: 194, keepLastRowHeight: false });
+    assert.ok(rows.length > 1);
+    for (const row of rows) assert.equal(rowWidth(row), Math.floor(width));
 });
 
 test('the same input gives the same output', () => {

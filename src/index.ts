@@ -32,7 +32,7 @@ export type JustifiedOptions = {
 export type JustifiedBox = {
     /** The index of the item in the input. */
     index: number;
-    /** Whole numbers. In a full row, the widths plus the spacing add up to exactly containerWidth. */
+    /** Whole numbers. In a full row, the widths plus the spacing add up to containerWidth, rounded down to a whole number. */
     width: number;
     height: number;
 };
@@ -113,7 +113,8 @@ export function justifiedRows(items: JustifiedInput[], options: JustifiedOptions
         const exact = ratios.slice(i, j).map((ratio) => ratio * height);
         const widths = keep
             ? exact.map(Math.round)
-            : roundToTotal(exact, containerWidth - (j - i - 1) * spacing);
+            // Floor: on a fractional width (many Android screens) the row must not run past its edge.
+            : roundToTotal(exact, Math.floor(containerWidth - (j - i - 1) * spacing));
         const rowHeight = Math.round(height);
         rows.push(widths.map((width, k) => ({ index: i + k, width, height: rowHeight })));
     }

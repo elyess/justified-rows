@@ -26,4 +26,4 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 flickr/justified-layout (ideas only: items per row limit, last row handling)
 https://github.com/flickr/justified-layout
-License: ISC, Copyright 2019 SmugMug, Inc.
+License: MIT, Copyright 2019 SmugMug, Inc. (its package.json says ISC; its LICENSE file is MIT)

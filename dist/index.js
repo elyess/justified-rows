@@ -75,7 +75,8 @@ function justifiedRows(items, options) {
         const exact = ratios.slice(i, j).map((ratio) => ratio * height);
         const widths = keep
             ? exact.map(Math.round)
-            : roundToTotal(exact, containerWidth - (j - i - 1) * spacing);
+            // Floor: on a fractional width (many Android screens) the row must not run past its edge.
+            : roundToTotal(exact, Math.floor(containerWidth - (j - i - 1) * spacing));
         const rowHeight = Math.round(height);
         rows.push(widths.map((width, k) => ({ index: i + k, width, height: rowHeight })));
     }

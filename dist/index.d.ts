@@ -29,7 +29,7 @@ export type JustifiedOptions = {
 export type JustifiedBox = {
     /** The index of the item in the input. */
     index: number;
-    /** Whole numbers. In a full row, the widths plus the spacing add up to exactly containerWidth. */
+    /** Whole numbers. In a full row, the widths plus the spacing add up to containerWidth, rounded down to a whole number. */
     width: number;
     height: number;
 };
