@@ -1,0 +1,33 @@
+{
+  "name": "justified-rows",
+  "version": "0.1.0",
+  "description": "Rows of items that keep their own shape and fill the width, like Google Photos. Pure TypeScript, no dependencies; any renderer draws the result.",
+  "license": "MIT",
+  "author": "Elyess Zouaghi",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "justified",
+    "layout",
+    "gallery",
+    "photos",
+    "rows",
+    "react-native",
+    "flash-list"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test test/justifiedRows.test.ts",
+    "check": "npm run build && npm test && git diff --exit-code -- dist"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3"
+  }
+}
